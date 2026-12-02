@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+title: Archive
+seoTitle: Archive — WEBFILMBOOKS Weekly
+description: Every issue of WEBFILMBOOKS Weekly, the briefing Relentless Aaron writes for creators and small businesses.
+permalink: /archive/
+---
+<article class="sheet archive">
+  <header class="issue-head">
+    <p class="stamp">Back issues</p>
+    <h1>The archive</h1>
+    <p class="dek">One file, one week. The newest briefing is also on the front page.</p>
+  </header>
+  {% if collections.issues.length %}
+  <ol class="issue-list">
+    {% for item in collections.issues %}
+    <li>
+      <a href="{{ item.url }}">
+        <span class="issue-list-num">Issue {{ item.data.issue | padIssue }}</span>
+        <span class="issue-list-title">{{ item.data.title }}</span>
+        <span class="issue-list-week">{{ item.data.weekLabel }}</span>
+        <span class="issue-list-dek">{{ item.data.description }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p>No issues yet.</p>
+  {% endif %}
+</article>

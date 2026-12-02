@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+title: WEBFILMBOOKS Weekly
+description: A weekly briefing for creators and entrepreneurs from Relentless Aaron and WEBFILMBOOKS. AI video, voice, publishing, and the tools that keep a small business online.
+permalink: /
+---
+{% set latest = collections.issues | first %}
+{% if latest %}
+  {% set data = {
+    title: latest.data.title,
+    issue: latest.data.issue,
+    weekLabel: latest.data.weekLabel,
+    description: latest.data.description,
+    date: latest.date | dateToRfc3339
+  } %}
+  {% set body = latest.templateContent %}
+  {% set href = latest.url %}
+  {% set isHome = true %}
+  {% include "issue-article.njk" %}
+{% else %}
+  <article class="sheet">
+    <h1>The first issue is being set in type.</h1>
+    <p>Check the <a href="/archive/">archive</a> or the <a href="/feed.xml">feed</a>.</p>
+  </article>
+{% endif %}

@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "clipart",
+      "kicker": "From WEBFILMBOOKS",
+      "title": "Clipart, done for you",
+      "body": "A monthly clipart service for covers, videos, and shop graphics. You pick a level. WEBFILMBOOKS makes the art, so you are not living in a design tool between projects.",
+      "price": "$97, $249, or $499 a month.",
+      "cta": "Ask about clipart",
+      "url": "https://webfilmbooks.com"
+    },
+    {
+      "id": "website-design",
+      "kicker": "From WEBFILMBOOKS",
+      "title": "A website with a person behind it",
+      "body": "WEBFILMBOOKS designs and launches sites for creators and small businesses. You get a real package, someone who answers, and maintenance after the launch so the site does not go stale.",
+      "price": "Packages from $199 ($99 down), plus $50 a month for maintenance.",
+      "cta": "See the packages",
+      "url": "https://webfilmbooks.com"
+    }
+  ]
+}
