@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+---
+{% set data = {
+  title: title,
+  issue: issue,
+  weekLabel: weekLabel,
+  description: description,
+  checked: checked,
+  date: page.date | dateToRfc3339
+} %}
+{% set body = content %}
+{% set href = page.url %}
+{% set isHome = false %}
+{% include "issue-article.njk" %}

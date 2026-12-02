@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+permalink: /
+---
+{% set latest = collections.issues | first %}
+{% if latest %}
+  {% set data = {
+    title: latest.data.title,
+    issue: latest.data.issue,
+    weekLabel: latest.data.weekLabel,
+    description: latest.data.description,
+    checked: latest.data.checked,
+    date: latest.date | dateToRfc3339
+  } %}
+  {% set body = latest.templateContent %}
+  {% set href = latest.url %}
+  {% set isHome = true %}
+  {% include "issue-article.njk" %}
+{% else %}
+  <article class="sheet">
+    <h1>The first issue is being set in type.</h1>
+    <p>Check the <a href="/archive/">archive</a> or the <a href="/feed.xml">feed</a>.</p>
+  </article>
+{% endif %}

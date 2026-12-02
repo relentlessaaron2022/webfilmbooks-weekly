@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+  {% include "head-meta.njk" %}
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the briefing</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="wordmark" href="/">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="36" height="36">
+            <circle cx="24" cy="24" r="21.5" fill="#070605" stroke="#e4c27a" stroke-width="1.6"/>
+            <path d="M11 16.5 L17.4 33 L24 21.2 L30.6 33 L37 16.5" fill="none" stroke="#f6f1e6" stroke-width="2.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+            <path d="M14 36.5 H34" fill="none" stroke="#c4312e" stroke-width="2.4" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span class="wordmark-text">
+          <span class="brand">WEBFILMBOOKS</span>
+          <span class="weekly">Weekly</span>
+        </span>
+      </a>
+      <p class="mast-tag">{{ site.tagline }}</p>
+      <nav class="mast-nav" aria-label="Sections">
+        <a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Latest</a>
+        <a href="/archive/" {% if page.url == "/archive/" %}aria-current="page"{% endif %}>Archive</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    {{ content | safe }}
+  </main>
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <p class="colophon-brand">WEBFILMBOOKS Weekly</p>
+      <p>Curated by <a href="{{ site.links.personal }}">Relentless Aaron</a> for <a href="{{ site.links.webfilmbooks }}">WEBFILMBOOKS</a>. A public briefing, not an ad network. House offers on this site are ours.</p>
+      <p>
+        <a href="{{ site.phoneHref }}">{{ site.phone }}</a>
+        <span aria-hidden="true"> · </span>
+        <a href="{{ site.links.webfilmbooks }}">webfilmbooks.com</a>
+        <span aria-hidden="true"> · </span>
+        <a href="{{ site.links.personal }}">relentlessaaron.net</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/feed.xml">Atom feed</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.title | xmlEscape | safe }}</title>
+  <subtitle>{{ site.description | xmlEscape | safe }}</subtitle>
+  <link href="{{ site.url }}/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="{{ site.url }}/" rel="alternate" type="text/html"/>
+  <updated>{{ collections.issues | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
+  <id>{{ site.url }}/</id>
+  <author>
+    <name>{{ site.author }}</name>
+    <uri>{{ site.links.personal }}</uri>
+  </author>
+  {% for post in collections.issues %}
+  {% set abs = site.url ~ post.url %}
+  <entry>
+    <title>Issue {{ post.data.issue | padIssue }}: {{ post.data.title | xmlEscape | safe }}</title>
+    <link href="{{ abs }}" rel="alternate" type="text/html"/>
+    <id>{{ abs }}</id>
+    <published>{{ post.date | dateToRfc3339 }}</published>
+    <updated>{{ post.date | dateToRfc3339 }}</updated>
+    <summary>{{ post.data.description | xmlEscape | safe }}</summary>
+    <content type="html">{{ post.templateContent | replace("<!-- ad -->", "") | xmlEscape | safe }}</content>
+  </entry>
+  {% endfor %}
+</feed>
