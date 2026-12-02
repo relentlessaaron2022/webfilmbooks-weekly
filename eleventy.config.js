@@ -9,7 +9,7 @@ const site = JSON.parse(
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(pluginRss);
-  eleventyConfig.ignores.add("src/issues/_template.md");
+  eleventyConfig.ignores.add("src/issues/_*.md");
 
   eleventyConfig.addPassthroughCopy({ "src/assets/css": "css" });
   eleventyConfig.addPassthroughCopy({ "src/assets/fonts": "fonts" });
@@ -22,7 +22,7 @@ export default function (eleventyConfig) {
 
   const md = markdownIt({
     html: true,
-    linkify: true,
+    linkify: false,
     typographer: true,
   }).use(markdownItAttrs);
 

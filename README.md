@@ -15,6 +15,7 @@ Adding an issue is one Markdown file. House ads, the header, the feed, and the a
    - `title` — short, specific, no issue number (the template adds "Issue 02").
    - `issue` — the next whole number.
    - `date` — the day you publish, as `YYYY-MM-DD`. This drives the feed and the sitemap.
+   - `checked` — the day you verified the prices and links, written out, such as `December 9, 2026`. Each issue keeps its own date.
    - `weekLabel` — the words readers see, such as `Week of December 7, 2026`.
    - `description` — one sentence. It is the deck under the title, the archive blurb, and the social description.
    - `permalink` — `/issues/YYYY-MM-DD/` using the Monday (or the week) you want in the URL. Do not reuse an old permalink.

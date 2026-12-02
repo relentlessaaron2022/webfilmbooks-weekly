@@ -4,7 +4,7 @@
     <p class="issue-week">{{ data.weekLabel }}</p>
     <h1>{{ data.title }}</h1>
     <p class="dek">{{ data.description }}</p>
-    <p class="byline">Filed by {{ site.author }} · <span class="nowrap">checked {{ site.checked }}</span></p>
+    <p class="byline">Filed by {{ site.author }} · <span class="nowrap">checked {{ data.checked }}</span></p>
     {% if isHome %}
     <p class="permalink"><a href="{{ href }}">Permanent page for this issue</a></p>
     {% endif %}

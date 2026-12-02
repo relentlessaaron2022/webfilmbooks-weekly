@@ -2,6 +2,7 @@
 title: "Short issue title"
 issue: 2
 date: 2026-12-09
+checked: "December 9, 2026"
 weekLabel: "Week of December 7, 2026"
 description: "One sentence a stranger could use to decide whether to read."
 permalink: /issues/2026-12-07/

@@ -41,15 +41,39 @@ for (const html of [home, issue]) {
   assert(html.includes("A website with a person behind it"), "Website-design ad missing");
   assert(html.includes("Packages from $199 ($99 down)"), "Website-design price missing");
   assert(html.includes("https://webfilmbooks.com"), "House ad link missing");
-  assert(html.includes("Hold the frame"), "Issue title missing");
-  assert(html.includes("class=\"ended\""), "Ended label missing");
-  assert(html.includes("Issue 01"), "Issue number missing");
 }
 
-assert(home.includes('href="/webfilmbooks-weekly/issues/2026-11-30/"'), "Homepage should link to the issue permalink");
-assert(issue.includes('rel="canonical" href="https://relentlessaaron2022.github.io/webfilmbooks-weekly/issues/2026-11-30/"'), "Issue canonical URL is wrong");
+const latestTitle = archive.match(/class="issue-list-title">([^<]+)</)?.[1];
+const latestDek = archive.match(/class="issue-list-dek">([^<]+)</)?.[1];
+assert(latestTitle, "Archive has no issue title");
+assert(latestDek, "Archive has no issue description");
+assert(home.includes(latestTitle), "Homepage is not showing the newest issue");
+assert(home.includes(`<title>`) && home.includes(latestTitle), "Homepage title is not the newest issue");
+assert(
+  home.includes(`<meta name="description" content="${latestDek}">`),
+  "Homepage description is not the newest issue"
+);
+assert(
+  /href="\/webfilmbooks-weekly\/issues\/\d{4}-\d{2}-\d{2}\/"/.test(home),
+  "Homepage issue link is missing the project prefix"
+);
+assert(home.includes("Permanent page for this issue"), "Homepage is missing the issue permalink");
+assert(home.includes("checked "), "Homepage is missing a checked date");
+
+assert(issue.includes("Hold the frame"), "Issue 1 title missing");
+assert(issue.includes("class=\"ended\""), "Ended label missing from issue 1");
+assert(issue.includes("Issue 01"), "Issue 1 number missing");
+assert(issue.includes("checked December 2, 2026"), "Issue 1 checked date missing");
+assert(
+  issue.includes('rel="canonical" href="https://relentlessaaron2022.github.io/webfilmbooks-weekly/issues/2026-11-30/"'),
+  "Issue canonical URL is wrong"
+);
+assert(!issue.includes('href="http://BlackNews.com"') && !issue.includes("http://blacknews.com"), "Bare domain was auto-linked");
+assert(!issue.includes(">BlackNews.com</a>"), "BlackNews.com should stay plain text");
+
 assert(home.includes("og:image"), "Social image tag missing");
 assert(home.includes('rel="alternate" type="application/atom+xml"'), "Feed autodiscovery missing");
+assert(home.includes('href="/webfilmbooks-weekly/css/site.css"'), "Stylesheet is missing the project prefix");
 assert(archive.includes("Hold the frame"), "Archive is missing issue 1");
 assert(feed.includes("<feed"), "Atom feed missing");
 assert(!feed.includes("&amp;lt;"), "Atom feed escaped the HTML twice");
