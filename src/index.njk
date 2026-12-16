@@ -9,7 +9,8 @@ permalink: /
     issue: latest.data.issue,
     weekLabel: latest.data.weekLabel,
     description: latest.data.description,
-    checked: latest.data.checked,
+    video: latest.data.video,
+    plug: latest.data.plug,
     date: latest.date | dateToRfc3339
   } %}
   {% set body = latest.templateContent %}
@@ -18,7 +19,7 @@ permalink: /
   {% include "issue-article.njk" %}
 {% else %}
   <article class="sheet">
-    <h1>The first issue is being set in type.</h1>
-    <p>Check the <a href="/archive/">archive</a> or the <a href="/feed.xml">feed</a>.</p>
+    <h1>The first issue is on its way.</h1>
+    <p>New issues go out every day at 8:00 AM ET. <a href="/issues/">Browse the archive</a> or grab the <a href="/feed.xml">RSS feed</a>.</p>
   </article>
 {% endif %}

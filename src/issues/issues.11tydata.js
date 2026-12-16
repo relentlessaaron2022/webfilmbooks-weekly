@@ -4,8 +4,8 @@ export default {
   ogType: "article",
   eleventyComputed: {
     seoTitle(data) {
-      const number = String(data.issue).padStart(2, "0");
-      return `Issue ${number}: ${data.title} — WEBFILMBOOKS Weekly`;
+      const number = String(data.issue).padStart(3, "0");
+      return `Issue ${number} — ${data.site.title}`;
     },
   },
 };

@@ -16,78 +16,64 @@ function assert(condition, message) {
 }
 
 const home = read("_site/index.html");
-const issue = read("_site/issues/2026-11-30/index.html");
-const archive = read("_site/archive/index.html");
+const issue = read("_site/issues/2026-12-16/index.html");
+const archive = read("_site/issues/index.html");
+const about = read("_site/about/index.html");
+const services = read("_site/services/index.html");
 const feed = read("_site/feed.xml");
 const sitemap = read("_site/sitemap.xml");
 const robots = read("_site/robots.txt");
 const css = read("_site/css/site.css");
 
-for (const html of [home, issue, archive, feed, sitemap, robots, css]) {
+for (const html of [home, issue, archive, about, services, feed, sitemap, robots, css]) {
   assert(!html.includes("relentlessaaron.com"), "Forbidden domain appeared in the build");
+  assert(!/google-analytics|googletagmanager|facebook\.net\/tr|pixel\.gif/i.test(html), "Tracker found");
 }
 
-function adCount(html) {
-  return (html.match(/class="house-ad"/g) || []).length;
+assert(!home.includes('class="house-ad"'), "House ads should be gone");
+assert(!issue.includes('class="house-ad"'), "House ads should be gone from the issue");
+assert(home.includes("I did the research so you don"), "Tagline missing");
+assert(home.includes("/webfilmbooks-weekly/banner.jpg"), "Banner missing from the home page");
+assert(home.includes("Issue 001"), "Homepage should feature issue 001");
+assert(home.includes('href="/webfilmbooks-weekly/issues/2026-12-16/"'), "Homepage permalink is wrong");
+assert(home.includes('href="/webfilmbooks-weekly/services/"'), "Work with Relentless should point at services");
+assert(home.includes('class="video-slot"'), "Empty video slot missing");
+assert(!home.includes("<iframe"), "Issue 001 should not embed a video yet");
+assert(!home.includes("Brought to you by"), "Issue 001 already has an aside, so the footer credit should stay off");
+
+const links = [
+  "https://www.youtube.com/live/M2cPmsceWY0",
+  "https://elevenlabs.io/",
+  "https://www.mvaaff.com/",
+  "https://openai.com/",
+  "https://www.gmass.co/",
+  "https://sudowrite.com/",
+  "https://www.midjourney.com/",
+  "https://openart.ai/",
+  "https://relentlessaaron.net",
+];
+for (const link of links) {
+  assert(issue.includes(link), `Issue 001 is missing ${link}`);
 }
 
-assert(adCount(home) === 2, `Homepage should show 2 house ads, found ${adCount(home)}`);
-assert(adCount(issue) === 2, `Issue page should show 2 house ads, found ${adCount(issue)}`);
-assert(adCount(archive) === 0, "Archive should not carry house ads");
-
-for (const html of [home, issue]) {
-  assert(html.includes("Clipart, done for you"), "Clipart ad missing");
-  assert(html.includes("$97, $249, or $499 a month."), "Clipart price missing");
-  assert(html.includes("A website with a person behind it"), "Website-design ad missing");
-  assert(html.includes("Packages from $199 ($99 down)"), "Website-design price missing");
-  assert(html.includes("https://webfilmbooks.com"), "House ad link missing");
-}
-
-const latestTitle = archive.match(/class="issue-list-title">([^<]+)</)?.[1];
-const latestDek = archive.match(/class="issue-list-dek">([^<]+)</)?.[1];
-assert(latestTitle, "Archive has no issue title");
-assert(latestDek, "Archive has no issue description");
-assert(home.includes(latestTitle), "Homepage is not showing the newest issue");
-assert(home.includes(`<title>`) && home.includes(latestTitle), "Homepage title is not the newest issue");
-assert(
-  home.includes(`<meta name="description" content="${latestDek}">`),
-  "Homepage description is not the newest issue"
-);
-assert(
-  /href="\/webfilmbooks-weekly\/issues\/\d{4}-\d{2}-\d{2}\/"/.test(home),
-  "Homepage issue link is missing the project prefix"
-);
-assert(home.includes("Permanent page for this issue"), "Homepage is missing the issue permalink");
-assert(home.includes("checked "), "Homepage is missing a checked date");
-
-assert(issue.includes("Hold the frame"), "Issue 1 title missing");
-assert(issue.includes("class=\"ended\""), "Ended label missing from issue 1");
-assert(issue.includes("Issue 01"), "Issue 1 number missing");
-assert(issue.includes("checked December 2, 2026"), "Issue 1 checked date missing");
-assert(
-  issue.includes('rel="canonical" href="https://relentlessaaron2022.github.io/webfilmbooks-weekly/issues/2026-11-30/"'),
-  "Issue canonical URL is wrong"
-);
-assert(!issue.includes('href="http://BlackNews.com"') && !issue.includes("http://blacknews.com"), "Bare domain was auto-linked");
-assert(!issue.includes(">BlackNews.com</a>"), "BlackNews.com should stay plain text");
-
-assert(home.includes("og:image"), "Social image tag missing");
-assert(home.includes('rel="alternate" type="application/atom+xml"'), "Feed autodiscovery missing");
-assert(home.includes('href="/webfilmbooks-weekly/css/site.css"'), "Stylesheet is missing the project prefix");
-assert(archive.includes("Hold the frame"), "Archive is missing issue 1");
-assert(feed.includes("<feed"), "Atom feed missing");
+assert(issue.includes('rel="canonical" href="https://relentlessaaron2022.github.io/webfilmbooks-weekly/issues/2026-12-16/"'), "Issue canonical URL is wrong");
+assert(archive.includes("December 16, 2026"), "Archive is missing issue 001");
+assert(about.includes("no paywall"), "About text missing");
+assert(services.includes("$199 ($99 down)"), "Website price missing from services");
+assert(services.includes("$97, $249 or $499 per month."), "Clipart price missing from services");
+assert(services.includes("https://webfilmbooks.com"), "WEBFILMBOOKS link missing");
+assert(services.includes("https://relentlessaaron.net"), "Books link missing");
+assert(!issue.includes("$199"), "Prices should not appear in the issue");
+assert(!issue.includes("$97"), "Prices should not appear in the issue");
+assert(feed.includes("https://relentlessaaron2022.github.io/webfilmbooks-weekly/issues/2026-12-16/"), "Feed entry missing");
 assert(!feed.includes("&amp;lt;"), "Atom feed escaped the HTML twice");
-assert(!feed.includes("<!-- ad -->"), "Ad marker leaked into the feed");
-assert(feed.includes("https://relentlessaaron2022.github.io/webfilmbooks-weekly/issues/2026-11-30/"), "Feed entry URL missing");
-assert(sitemap.includes("/issues/2026-11-30/"), "Sitemap missing the issue");
+assert(sitemap.includes("/services/"), "Sitemap missing services");
+assert(sitemap.includes("/about/"), "Sitemap missing about");
 assert(robots.includes("Sitemap:"), "robots.txt missing the sitemap");
-assert(existsSync("_site/og.png"), "Social image file missing");
+assert(existsSync("_site/banner.jpg"), "Banner file missing");
 assert(existsSync("_site/favicon.svg"), "Favicon missing");
 assert(existsSync("_site/.nojekyll"), ".nojekyll missing");
-assert(css.includes("Fraunces"), "Stylesheet missing the brand type");
-
-const clipartAt = issue.indexOf("Clipart, done for you");
-const designAt = issue.indexOf("A website with a person behind it");
-assert(clipartAt > 0 && designAt > clipartAt, "Website-design ad should follow the clipart ad");
+assert(!existsSync("_site/issues/2026-11-30/index.html"), "Old weekly issue is still published");
+assert(css.includes("--navy"), "Digest palette missing");
 
 console.log("Build checks passed.");

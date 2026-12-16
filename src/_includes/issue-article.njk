@@ -1,35 +1,45 @@
 <article class="sheet issue">
   <header class="issue-head">
-    <p class="stamp">Issue {{ data.issue | padIssue }}</p>
-    <p class="issue-week">{{ data.weekLabel }}</p>
-    <h1>{{ data.title }}</h1>
-    <p class="dek">{{ data.description }}</p>
-    <p class="byline">Filed by {{ site.author }} · <span class="nowrap">checked {{ data.checked }}</span></p>
-    {% if isHome %}
-    <p class="permalink"><a href="{{ href }}">Permanent page for this issue</a></p>
-    {% endif %}
+    <h1>Issue {{ data.issue | padIssue }}</h1>
+    <p class="issue-week">{{ data.weekLabel }} · Daily · Free</p>
   </header>
-  {% set parts = body | splitAtAd %}
-  <div class="prose">
-    {{ parts.before | safe }}
-  </div>
-  {% set ad = ads.items[0] %}
-  {% include "house-ad.njk" %}
-  {% if parts.after %}
-  <div class="prose">
-    {{ parts.after | safe }}
-  </div>
+  {% if data.video %}
+  <section class="video-slot" aria-label="Today's video brief">
+    <div class="video-frame">
+      {% if data.video | isFileVideo %}
+      <video controls playsinline src="{{ data.video }}"></video>
+      {% else %}
+      <iframe src="{{ data.video | embedUrl }}" title="The Newsletter Intel Digest, issue {{ data.issue | padIssue }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      {% endif %}
+    </div>
+  </section>
+  {% else %}
+  <section class="video-slot" hidden></section>
   {% endif %}
-  {% set ad = ads.items[1] %}
-  {% include "house-ad.njk" %}
-  <p class="disclaimer">{{ site.disclaimer }}</p>
+  <div class="prose">
+    {{ body | safe }}
+  </div>
+  {% if data.plug != "aside" %}
+  {% set credits = [
+    { href: "/services/", text: "Brought to you by Show Builder, a daily podcast with posts, a newsletter and a page for every episode." },
+    { href: "https://webfilmbooks.com", text: "Brought to you by WEBFILMBOOKS." },
+    { href: "https://relentlessaaron.net", text: "Brought to you by Relentless Aaron, author of over 200 books. Find them at relentlessaaron.net." },
+    { href: "/services/", text: "Brought to you by the done-for-you custom clipart service." }
+  ] %}
+  {% set credit = credits[(data.issue - 1) % 4] %}
+  <p class="brought">{{ credit.text }} <a href="{{ credit.href }}">Work with Relentless</a></p>
+  {% endif %}
+  {% if isHome %}
+  <p class="permalink"><a href="{{ href }}">Permanent page for this issue</a></p>
+  {% endif %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": {{ data.title | json | safe }},
+    "headline": {{ (site.title ~ ", issue " ~ (data.issue | padIssue)) | json | safe }},
     "description": {{ data.description | json | safe }},
     "datePublished": {{ data.date | json | safe }},
+    "isAccessibleForFree": true,
     "author": {
       "@type": "Person",
       "name": {{ site.author | json | safe }},
@@ -37,11 +47,11 @@
     },
     "publisher": {
       "@type": "Organization",
-      "name": "WEBFILMBOOKS",
-      "url": {{ site.links.webfilmbooks | json | safe }}
+      "name": {{ site.title | json | safe }},
+      "url": {{ site.url | json | safe }}
     },
     "mainEntityOfPage": {{ (site.url ~ href) | json | safe }},
-    "image": {{ (site.url ~ "/og.png") | json | safe }}
+    "image": {{ (site.url ~ "/banner.jpg") | json | safe }}
   }
   </script>
 </article>

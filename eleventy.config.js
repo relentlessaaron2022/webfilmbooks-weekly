@@ -14,7 +14,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/css": "css" });
   eleventyConfig.addPassthroughCopy({ "src/assets/fonts": "fonts" });
   eleventyConfig.addPassthroughCopy({ "src/assets/favicon.svg": "favicon.svg" });
-  eleventyConfig.addPassthroughCopy({ "src/assets/og.png": "og.png" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/banner.jpg": "banner.jpg" });
 
   eleventyConfig.addCollection("issues", (api) => {
     return api.getFilteredByTag("issue").sort((a, b) => b.date - a.date);
@@ -43,20 +43,24 @@ export default function (eleventyConfig) {
 
   eleventyConfig.setLibrary("md", md);
 
-  eleventyConfig.addFilter("splitAtAd", (html) => {
-    const marker = "<!-- ad -->";
-    const source = html || "";
-    const idx = source.indexOf(marker);
-    if (idx === -1) {
-      return { before: source, after: "" };
-    }
-    const before = source.slice(0, idx).replace(/<p>\s*$/i, "");
-    const after = source.slice(idx + marker.length).replace(/^\s*<\/p>/i, "");
-    return { before, after };
+  eleventyConfig.addFilter("padIssue", (value) => {
+    return String(value).padStart(3, "0");
   });
 
-  eleventyConfig.addFilter("padIssue", (value) => {
-    return String(value).padStart(2, "0");
+  eleventyConfig.addFilter("embedUrl", (value) => {
+    const url = String(value || "").trim();
+    if (!url) return "";
+    const youtube = url.match(
+      /(?:youtube\.com\/(?:watch\?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/
+    );
+    if (youtube) return `https://www.youtube.com/embed/${youtube[1]}`;
+    const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
+    return url;
+  });
+
+  eleventyConfig.addFilter("isFileVideo", (value) => {
+    return /\.(mp4|webm)(\?.*)?$/i.test(String(value || ""));
   });
 
   eleventyConfig.addFilter("json", (value) => JSON.stringify(value ?? ""));

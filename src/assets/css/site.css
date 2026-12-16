@@ -1,30 +1,9 @@
 @font-face {
   font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../fonts/fraunces-latin-500-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Fraunces";
   font-style: italic;
   font-weight: 500;
   font-display: swap;
   src: url("../fonts/fraunces-latin-500-italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../fonts/fraunces-latin-600-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../fonts/fraunces-latin-700-normal.woff2") format("woff2");
 }
 @font-face {
   font-family: "Outfit";
@@ -56,20 +35,19 @@
 }
 
 :root {
-  --black: #070605;
-  --ink: #14110e;
-  --ivory: #f6f1e6;
-  --ivory-2: #efe7d8;
-  --text: #221c16;
-  --muted: #5c5348;
-  --gold: #c6a15b;
-  --gold-2: #e4c27a;
-  --red: #c4312e;
-  --red-deep: #8d1e22;
-  --line: rgba(34, 28, 22, 0.14);
+  --navy: #071525;
+  --navy-2: #0c2340;
+  --ink: #e7eef6;
+  --muted: #9aabbe;
+  --teal: #2ec4cf;
+  --amber: #e2a23a;
+  --paper: #f5f7fb;
+  --text: #142033;
+  --soft: #5c6b80;
+  --line: rgba(20, 32, 51, 0.12);
   --measure: 40rem;
   --sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
-  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --serif: "Fraunces", Georgia, serif;
 }
 
 *,
@@ -78,16 +56,13 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
   background:
-    radial-gradient(1200px 480px at 50% -80px, rgba(198, 161, 91, 0.16), transparent 60%),
-    var(--ink);
-  color: var(--ivory);
+    radial-gradient(900px 420px at 100% -10%, rgba(226, 162, 58, 0.18), transparent 55%),
+    radial-gradient(800px 480px at -10% 0%, rgba(46, 196, 207, 0.16), transparent 50%),
+    var(--navy);
+  color: var(--ink);
   font-family: var(--sans);
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -97,8 +72,9 @@ a {
   color: inherit;
 }
 
-a:hover {
-  color: var(--gold-2);
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 .skip {
@@ -106,8 +82,8 @@ a:hover {
   left: 0.75rem;
   top: 0.75rem;
   transform: translateY(-150%);
-  background: var(--gold-2);
-  color: var(--black);
+  background: var(--amber);
+  color: var(--navy);
   padding: 0.55rem 0.8rem;
   z-index: 5;
   font-weight: 700;
@@ -119,187 +95,140 @@ a:hover {
 }
 
 .mast {
-  background: var(--black);
-  border-top: 7px solid var(--red);
-  color: var(--ivory);
+  background: var(--navy);
+}
+
+.banner-link {
+  display: block;
+  background: var(--navy);
+}
+
+.banner-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 .mast-inner {
   max-width: 52rem;
   margin: 0 auto;
-  padding: 1.35rem 1.15rem 1.15rem;
+  padding: 0.9rem 1rem 1.1rem;
 }
 
-.wordmark {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  text-decoration: none;
-  color: var(--ivory);
-  width: fit-content;
-}
-
-.wordmark:hover {
-  color: var(--ivory);
-}
-
-.wordmark-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
-}
-
-.brand {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: var(--gold-2);
-}
-
-.weekly {
+.tagline {
+  margin: 0;
   font-family: var(--serif);
-  font-weight: 500;
   font-style: italic;
-  font-size: clamp(2.4rem, 8vw, 3.5rem);
-  letter-spacing: -0.03em;
-  margin-top: 0.15rem;
-}
-
-.mast-tag {
-  margin: 0.85rem 0 0;
-  color: #cbbfa8;
-  max-width: 28rem;
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: #f3e2c2;
 }
 
 .mast-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-top: 1.1rem;
+  margin-top: 0.85rem;
 }
 
 .mast-nav a {
   text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.45rem 0.7rem;
-  border: 1px solid rgba(228, 194, 122, 0.35);
+  padding: 0.5rem 0.7rem;
+  border: 1px solid rgba(46, 196, 207, 0.45);
+  color: var(--ink);
   min-height: 44px;
   display: inline-flex;
   align-items: center;
 }
 
+.mast-nav a.nav-work,
 .mast-nav a[aria-current="page"] {
-  background: var(--red);
-  border-color: var(--red);
-  color: #fff;
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--navy);
 }
 
 .mast-nav a:hover {
-  border-color: var(--gold-2);
-  color: var(--gold-2);
+  border-color: var(--teal);
+  color: var(--teal);
 }
 
+.mast-nav a.nav-work:hover,
 .mast-nav a[aria-current="page"]:hover {
-  color: #fff;
-}
-
-.mast::after {
-  content: "";
-  display: block;
-  height: 8px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--gold) 0 10px,
-    transparent 10px 18px
-  );
+  color: var(--navy);
 }
 
 main {
-  padding: 1.25rem 0.9rem 3rem;
+  padding: 0 0.85rem 2.5rem;
 }
 
 .sheet {
   max-width: calc(var(--measure) + 3rem);
   margin: 0 auto;
-  background: var(--ivory);
+  background: var(--paper);
   color: var(--text);
-  padding: 1.35rem 1.15rem 1.6rem;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
-  border-left: 8px solid var(--red);
-}
-
-.issue-head .stamp {
-  display: inline-flex;
-  align-items: center;
-  margin: 0 0 0.7rem;
-  padding: 0.18rem 0.55rem 0.12rem;
-  border: 1.5px solid var(--red);
-  color: var(--red);
-  font-family: var(--serif);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-size: 0.78rem;
-}
-
-.issue-week,
-.byline,
-.permalink {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-.nowrap {
-  white-space: nowrap;
+  padding: 1.25rem 1.05rem 1.5rem;
+  border-top: 4px solid var(--teal);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
 }
 
 .issue-head h1 {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(2.05rem, 7vw, 3.15rem);
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
-  margin: 0.35rem 0 0.75rem;
+  margin: 0 0 0.35rem;
+}
+
+.issue-week,
+.dek {
+  margin: 0;
+  color: var(--soft);
 }
 
 .dek {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 1.2rem;
-  line-height: 1.4;
-  margin: 0 0 0.85rem;
-}
-
-.permalink {
-  margin-top: 0.7rem;
-}
-
-.permalink a,
-.prose a,
-.missing-links a,
-.colophon a,
-.disclaimer {
-  text-underline-offset: 0.16em;
-}
-
-.prose a,
-.permalink a,
-.missing-links a {
-  color: var(--red-deep);
-  font-weight: 600;
-}
-
-.prose {
+  margin-top: 0.45rem;
   font-size: 1.05rem;
 }
 
+.video-slot[hidden] {
+  display: none;
+}
+
+.video-frame {
+  margin: 1rem 0 0.2rem;
+  background: var(--navy);
+  aspect-ratio: 16 / 9;
+}
+
+.video-frame iframe,
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .prose > :first-child {
-  margin-top: 0.2rem;
+  margin-top: 1rem;
+}
+
+.prose h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  margin: 1.7rem 0 0.55rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.prose h3 {
+  font-size: 1.12rem;
+  margin: 1.15rem 0 0.3rem;
 }
 
 .prose p,
@@ -307,122 +236,52 @@ main {
   max-width: var(--measure);
 }
 
-.prose h2 {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.65rem;
-  line-height: 1.15;
-  margin: 2.1rem 0 0.8rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--line);
-}
-
-.prose h3 {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.28rem;
-  line-height: 1.25;
-  margin: 1.45rem 0 0.4rem;
-}
-
-.prose h3[class]::before {
-  display: block;
-  font-family: var(--sans);
-  font-size: 0.68rem;
+.prose a,
+.permalink a,
+.missing-links a,
+.brought a {
+  color: #0c6e86;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  margin-bottom: 0.28rem;
+  text-underline-offset: 0.16em;
 }
 
-.prose h3.ended::before {
-  content: "Ended";
-  color: var(--red);
+.prose ol,
+.prose ul {
+  padding-left: 1.15rem;
 }
 
-.prose h3.check::before {
-  content: "Confirm on their site";
-  color: #8a5a12;
-}
-
-.prose h3.tip::before {
-  content: "Tip";
-  color: #6d5420;
-}
-
-.prose h3.live::before {
-  content: "Still in the window";
-  color: #1f6b3a;
-}
-
-.prose h3.ended {
-  color: #6d6258;
-}
-
-.house-ad {
-  margin: 1.6rem 0 0.4rem;
-  background: var(--black);
-  color: var(--ivory);
-  padding: 1.1rem 1.05rem 1.15rem;
-  border-left: 7px solid var(--gold);
-}
-
-.house-kicker {
-  margin: 0;
-  color: var(--gold-2);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.house-ad h2 {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.55rem;
-  line-height: 1.15;
-  margin: 0.3rem 0 0.45rem;
-}
-
-.house-ad p {
-  margin: 0.35rem 0;
-  color: #e7dcc8;
-}
-
-.house-price {
-  color: var(--gold-2) !important;
-  font-weight: 600;
-}
-
-.house-cta {
-  display: inline-flex;
-  align-items: center;
+.prose li + li {
   margin-top: 0.75rem;
-  background: var(--red);
-  color: #fff;
-  text-decoration: none;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 0.7rem 0.95rem;
-  min-height: 44px;
 }
 
-.house-cta:hover {
-  background: #a12624;
-  color: #fff;
+.prose blockquote {
+  margin: 1.2rem 0;
+  padding: 0.85rem 0.95rem;
+  background: #e7f6f8;
+  border-left: 4px solid var(--teal);
+  color: var(--text);
 }
 
-.disclaimer {
-  margin: 1.5rem 0 0;
-  padding-top: 0.9rem;
+.prose blockquote p {
+  margin: 0.35rem 0;
+}
+
+.prose hr {
+  border: 0;
   border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.92rem;
+  margin: 1.4rem 0;
+}
+
+.brought,
+.permalink {
+  margin: 1.2rem 0 0;
+  color: var(--soft);
+  font-size: 0.95rem;
 }
 
 .issue-list {
   list-style: none;
-  margin: 0.5rem 0 0;
+  margin: 0.4rem 0 0;
   padding: 0;
 }
 
@@ -438,13 +297,9 @@ main {
   border-bottom: 1px solid var(--line);
 }
 
-.issue-list a:hover .issue-list-title {
-  color: var(--red-deep);
-}
-
 .issue-list-num {
   display: block;
-  color: var(--red);
+  color: #0c6e86;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -453,20 +308,14 @@ main {
 
 .issue-list-title {
   display: block;
-  font-family: var(--serif);
-  font-size: 1.55rem;
-  line-height: 1.15;
+  font-size: 1.35rem;
+  line-height: 1.2;
   margin: 0.15rem 0;
 }
 
-.issue-list-week,
 .issue-list-dek {
   display: block;
-  color: var(--muted);
-}
-
-.issue-list-dek {
-  margin-top: 0.25rem;
+  color: var(--soft);
 }
 
 .missing-links {
@@ -476,29 +325,28 @@ main {
 }
 
 .colophon {
-  background: var(--black);
-  color: #d9d0c2;
-  border-top: 8px solid var(--gold);
+  background: #050f1c;
+  color: #d5deea;
+  border-top: 4px solid var(--amber);
 }
 
 .colophon-inner {
   max-width: 52rem;
   margin: 0 auto;
-  padding: 1.4rem 1.15rem 2rem;
+  padding: 1.3rem 1rem 1.8rem;
   font-size: 0.95rem;
 }
 
 .colophon-brand {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.35rem;
-  color: var(--ivory);
-  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 0.3rem;
 }
 
 .colophon a {
-  color: var(--gold-2);
-  font-weight: 600;
+  color: var(--amber);
+  font-weight: 700;
 }
 
 .sr-only {
@@ -514,56 +362,19 @@ main {
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold-2);
+  outline: 3px solid var(--amber);
   outline-offset: 2px;
 }
 
 @media (min-width: 720px) {
   .mast-inner,
   .colophon-inner {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-
-  main {
-    padding: 2rem 1.25rem 4rem;
+    padding-left: 1.4rem;
+    padding-right: 1.4rem;
   }
 
   .sheet {
-    padding: 2rem 2.1rem 2.2rem;
+    padding: 1.8rem 2rem 2rem;
   }
 
-  .wordmark-text {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 0.75rem;
   }
-
-  .weekly {
-    margin-top: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-@media print {
-  body {
-    background: #fff;
-    color: #000;
-  }
-
-  .mast-nav,
-  .skip,
-  .house-ad,
-  .colophon {
-    display: none;
-  }
-
-  .sheet {
-    box-shadow: none;
-  }
-}
