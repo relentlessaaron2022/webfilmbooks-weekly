@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+title: Archive
+seoTitle: Archive — The Newsletter Intel Digest
+description: Every issue of The Newsletter Intel Digest, newest first. Free, every day.
+permalink: /issues/
+---
+<article class="sheet archive">
+  <header class="issue-head">
+    <p class="stamp">Archive</p>
+    <h1>Past issues</h1>
+    <p class="dek">Newest first. The latest brief is also on the front page.</p>
+  </header>
+  {% if collections.issues.length %}
+  <ol class="issue-list">
+    {% for item in collections.issues %}
+    <li>
+      <a href="{{ item.url }}">
+        <span class="issue-list-num">Issue {{ item.data.issue | padIssue }}</span>
+        <span class="issue-list-title">{{ item.data.weekLabel }}</span>
+        <span class="issue-list-dek">{{ item.data.description }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p>No issues yet.</p>
+  {% endif %}
+</article>

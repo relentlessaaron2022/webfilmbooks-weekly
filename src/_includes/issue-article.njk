@@ -1,0 +1,57 @@
+<article class="sheet issue">
+  <header class="issue-head">
+    <h1>Issue {{ data.issue | padIssue }}</h1>
+    <p class="issue-week">{{ data.weekLabel }} · Daily · Free</p>
+  </header>
+  {% if data.video %}
+  <section class="video-slot" aria-label="Today's video brief">
+    <div class="video-frame">
+      {% if data.video | isFileVideo %}
+      <video controls playsinline src="{{ data.video }}"></video>
+      {% else %}
+      <iframe src="{{ data.video | embedUrl }}" title="The Newsletter Intel Digest, issue {{ data.issue | padIssue }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      {% endif %}
+    </div>
+  </section>
+  {% else %}
+  <section class="video-slot" hidden></section>
+  {% endif %}
+  <div class="prose">
+    {{ body | safe }}
+  </div>
+  {% if data.plug != "aside" %}
+  {% set credits = [
+    { href: "/services/", text: "Brought to you by Show Builder, a daily podcast with posts, a newsletter and a page for every episode." },
+    { href: "https://webfilmbooks.com", text: "Brought to you by WEBFILMBOOKS." },
+    { href: "https://relentlessaaron.net", text: "Brought to you by Relentless Aaron, author of over 200 books. Find them at relentlessaaron.net." },
+    { href: "/services/", text: "Brought to you by the done-for-you custom clipart service." }
+  ] %}
+  {% set credit = credits[(data.issue - 1) % 4] %}
+  <p class="brought">{{ credit.text }} <a href="{{ credit.href }}">Work with Relentless</a></p>
+  {% endif %}
+  {% if isHome %}
+  <p class="permalink"><a href="{{ href }}">Permanent page for this issue</a></p>
+  {% endif %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": {{ (site.title ~ ", issue " ~ (data.issue | padIssue)) | json | safe }},
+    "description": {{ data.description | json | safe }},
+    "datePublished": {{ data.date | json | safe }},
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": {{ site.author | json | safe }},
+      "url": {{ site.links.personal | json | safe }}
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ site.title | json | safe }},
+      "url": {{ site.url | json | safe }}
+    },
+    "mainEntityOfPage": {{ (site.url ~ href) | json | safe }},
+    "image": {{ (site.url ~ "/banner.jpg") | json | safe }}
+  }
+  </script>
+</article>

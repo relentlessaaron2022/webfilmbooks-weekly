@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+  {% include "head-meta.njk" %}
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the brief</a>
+  <header class="mast">
+    <a class="banner-link" href="/">
+      <img src="/banner.jpg" width="1600" height="900" alt="The Newsletter Intel Digest. Your daily intel brief, free, every day.">
+    </a>
+    <div class="mast-inner">
+      <p class="tagline">{{ site.tagline }}</p>
+      <nav class="mast-nav" aria-label="Sections">
+        <a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Latest</a>
+        <a href="/issues/" {% if page.url == "/issues/" %}aria-current="page"{% endif %}>Archive</a>
+        <a href="/about/" {% if page.url == "/about/" %}aria-current="page"{% endif %}>About</a>
+        <a href="/feed.xml">RSS</a>
+        <a class="nav-work" href="/services/" {% if page.url == "/services/" %}aria-current="page"{% endif %}>Work with Relentless</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    {{ content | safe }}
+  </main>
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <p class="colophon-brand">{{ site.title }}</p>
+      <p>{{ site.tagline }} Free, every day. No paywall.</p>
+      <p class="colophon-links">
+        <a href="/services/">Work with Relentless</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/issues/">Past issues</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/about/">About</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/feed.xml">RSS</a>
+        <span aria-hidden="true"> · </span>
+        <a href="{{ site.links.personal }}">relentlessaaron.net</a>
+        <span aria-hidden="true"> · </span>
+        <a href="{{ site.links.webfilmbooks }}">webfilmbooks.com</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

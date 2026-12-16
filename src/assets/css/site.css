@@ -1,0 +1,380 @@
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/fraunces-latin-500-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/outfit-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/outfit-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/outfit-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/outfit-latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  --navy: #071525;
+  --navy-2: #0c2340;
+  --ink: #e7eef6;
+  --muted: #9aabbe;
+  --teal: #2ec4cf;
+  --amber: #e2a23a;
+  --paper: #f5f7fb;
+  --text: #142033;
+  --soft: #5c6b80;
+  --line: rgba(20, 32, 51, 0.12);
+  --measure: 40rem;
+  --sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --serif: "Fraunces", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 420px at 100% -10%, rgba(226, 162, 58, 0.18), transparent 55%),
+    radial-gradient(800px 480px at -10% 0%, rgba(46, 196, 207, 0.16), transparent 50%),
+    var(--navy);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  transform: translateY(-150%);
+  background: var(--amber);
+  color: var(--navy);
+  padding: 0.55rem 0.8rem;
+  z-index: 5;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.mast {
+  background: var(--navy);
+}
+
+.banner-link {
+  display: block;
+  background: var(--navy);
+}
+
+.banner-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.mast-inner {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0.9rem 1rem 1.1rem;
+}
+
+.tagline {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: #f3e2c2;
+}
+
+.mast-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.mast-nav a {
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid rgba(46, 196, 207, 0.45);
+  color: var(--ink);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mast-nav a.nav-work,
+.mast-nav a[aria-current="page"] {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--navy);
+}
+
+.mast-nav a:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.mast-nav a.nav-work:hover,
+.mast-nav a[aria-current="page"]:hover {
+  color: var(--navy);
+}
+
+main {
+  padding: 0 0.85rem 2.5rem;
+}
+
+.sheet {
+  max-width: calc(var(--measure) + 3rem);
+  margin: 0 auto;
+  background: var(--paper);
+  color: var(--text);
+  padding: 1.25rem 1.05rem 1.5rem;
+  border-top: 4px solid var(--teal);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+.issue-head h1 {
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.35rem;
+}
+
+.issue-week,
+.dek {
+  margin: 0;
+  color: var(--soft);
+}
+
+.dek {
+  margin-top: 0.45rem;
+  font-size: 1.05rem;
+}
+
+.video-slot[hidden] {
+  display: none;
+}
+
+.video-frame {
+  margin: 1rem 0 0.2rem;
+  background: var(--navy);
+  aspect-ratio: 16 / 9;
+}
+
+.video-frame iframe,
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.prose > :first-child {
+  margin-top: 1rem;
+}
+
+.prose h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  margin: 1.7rem 0 0.55rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.prose h3 {
+  font-size: 1.12rem;
+  margin: 1.15rem 0 0.3rem;
+}
+
+.prose p,
+.prose li {
+  max-width: var(--measure);
+}
+
+.prose a,
+.permalink a,
+.missing-links a,
+.brought a {
+  color: #0c6e86;
+  font-weight: 700;
+  text-underline-offset: 0.16em;
+}
+
+.prose ol,
+.prose ul {
+  padding-left: 1.15rem;
+}
+
+.prose li + li {
+  margin-top: 0.75rem;
+}
+
+.prose blockquote {
+  margin: 1.2rem 0;
+  padding: 0.85rem 0.95rem;
+  background: #e7f6f8;
+  border-left: 4px solid var(--teal);
+  color: var(--text);
+}
+
+.prose blockquote p {
+  margin: 0.35rem 0;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1.4rem 0;
+}
+
+.brought,
+.permalink {
+  margin: 1.2rem 0 0;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+.issue-list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+
+.issue-list a {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.issue-list li:last-child a {
+  border-bottom: 1px solid var(--line);
+}
+
+.issue-list-num {
+  display: block;
+  color: #0c6e86;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.issue-list-title {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  margin: 0.15rem 0;
+}
+
+.issue-list-dek {
+  display: block;
+  color: var(--soft);
+}
+
+.missing-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.2rem;
+}
+
+.colophon {
+  background: #050f1c;
+  color: #d5deea;
+  border-top: 4px solid var(--amber);
+}
+
+.colophon-inner {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.3rem 1rem 1.8rem;
+  font-size: 0.95rem;
+}
+
+.colophon-brand {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 0.3rem;
+}
+
+.colophon a {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+@media (min-width: 720px) {
+  .mast-inner,
+  .colophon-inner {
+    padding-left: 1.4rem;
+    padding-right: 1.4rem;
+  }
+
+  .sheet {
+    padding: 1.8rem 2rem 2rem;
+  }
+
+  }
