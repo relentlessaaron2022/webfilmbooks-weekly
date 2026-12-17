@@ -58,6 +58,13 @@ for (const link of links) {
 
 assert(issue.includes('rel="canonical" href="https://relentlessaaron2022.github.io/webfilmbooks-weekly/issues/2026-12-16/"'), "Issue canonical URL is wrong");
 assert(archive.includes("December 16, 2026"), "Archive is missing issue 001");
+assert(archive.includes("Past Editions"), "Archive heading should say Past Editions");
+assert(archive.includes("<title>Past Editions — The Newsletter Intel Digest</title>"), "Archive title should say Past Editions");
+for (const html of [home, issue, archive, about, services]) {
+  assert(!/Past [Ii]ssues/.test(html), "Old archive label still appears in the build");
+  assert(html.includes("Past Editions"), "Past Editions label missing from a page");
+}
+assert(issue.includes('href="/webfilmbooks-weekly/issues/"'), "Issue page should still link to /issues/");
 assert(about.includes("no paywall"), "About text missing");
 assert(services.includes("$199 ($99 down)"), "Website price missing from services");
 assert(services.includes("$97, $249 or $499 per month."), "Clipart price missing from services");
