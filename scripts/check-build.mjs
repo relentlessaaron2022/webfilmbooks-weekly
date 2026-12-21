@@ -1,4 +1,4 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 
 function read(path) {
   if (!existsSync(path)) {
@@ -15,8 +15,20 @@ function assert(condition, message) {
   }
 }
 
+// Latest issue is derived from src/issues filenames (YYYY-MM-DD-issue-NNN.md)
+// so a new daily issue never breaks this check.
+const issueFiles = readdirSync("src/issues")
+  .filter((name) => /^\d{4}-\d{2}-\d{2}-issue-\d+\.md$/.test(name))
+  .sort();
+assert(issueFiles.length > 0, "No issue files found in src/issues");
+const latestFile = issueFiles[issueFiles.length - 1];
+const latestMatch = latestFile.match(/^(\d{4}-\d{2}-\d{2})-issue-(\d+)\.md$/);
+const latestDate = latestMatch[1];
+const latestLabel = `Issue ${String(Number(latestMatch[2])).padStart(3, "0")}`;
+
 const home = read("_site/index.html");
 const issue = read("_site/issues/2026-12-16/index.html");
+const latestIssue = read(`_site/issues/${latestDate}/index.html`);
 const archive = read("_site/issues/index.html");
 const about = read("_site/about/index.html");
 const services = read("_site/services/index.html");
@@ -25,7 +37,7 @@ const sitemap = read("_site/sitemap.xml");
 const robots = read("_site/robots.txt");
 const css = read("_site/css/site.css");
 
-for (const html of [home, issue, archive, about, services, feed, sitemap, robots, css]) {
+for (const html of [home, issue, latestIssue, archive, about, services, feed, sitemap, robots, css]) {
   assert(!html.includes("relentlessaaron.com"), "Forbidden domain appeared in the build");
   assert(!/google-analytics|googletagmanager|facebook\.net\/tr|pixel\.gif/i.test(html), "Tracker found");
 }
@@ -34,12 +46,15 @@ assert(!home.includes('class="house-ad"'), "House ads should be gone");
 assert(!issue.includes('class="house-ad"'), "House ads should be gone from the issue");
 assert(home.includes("I did the research so you don"), "Tagline missing");
 assert(home.includes("/webfilmbooks-weekly/banner.jpg"), "Banner missing from the home page");
-assert(home.includes("Issue 001"), "Homepage should feature issue 001");
-assert(home.includes('href="/webfilmbooks-weekly/issues/2026-12-16/"'), "Homepage permalink is wrong");
+assert(home.includes(latestLabel), `Homepage should feature ${latestLabel}`);
+assert(
+  home.includes(`href="/webfilmbooks-weekly/issues/${latestDate}/"`),
+  "Homepage permalink is wrong"
+);
 assert(home.includes('href="/webfilmbooks-weekly/services/"'), "Work with Relentless should point at services");
-assert(home.includes('class="video-slot"'), "Empty video slot missing");
-assert(!home.includes("<iframe"), "Issue 001 should not embed a video yet");
-assert(!home.includes("Brought to you by"), "Issue 001 already has an aside, so the footer credit should stay off");
+assert(home.includes('class="video-slot"'), "Video slot missing");
+assert(!issue.includes("<iframe"), "Issue 001 should not embed a video yet");
+assert(!issue.includes("Brought to you by"), "Issue 001 already has an aside, so the footer credit should stay off");
 
 const links = [
   "https://www.youtube.com/live/M2cPmsceWY0",
@@ -73,6 +88,10 @@ assert(services.includes("https://relentlessaaron.net"), "Books link missing");
 assert(!issue.includes("$199"), "Prices should not appear in the issue");
 assert(!issue.includes("$97"), "Prices should not appear in the issue");
 assert(feed.includes("https://relentlessaaron2022.github.io/webfilmbooks-weekly/issues/2026-12-16/"), "Feed entry missing");
+assert(
+  feed.includes(`https://relentlessaaron2022.github.io/webfilmbooks-weekly/issues/${latestDate}/`),
+  "Feed is missing the latest issue"
+);
 assert(!feed.includes("&amp;lt;"), "Atom feed escaped the HTML twice");
 assert(sitemap.includes("/services/"), "Sitemap missing services");
 assert(sitemap.includes("/about/"), "Sitemap missing about");
@@ -83,4 +102,4 @@ assert(existsSync("_site/.nojekyll"), ".nojekyll missing");
 assert(!existsSync("_site/issues/2026-11-30/index.html"), "Old weekly issue is still published");
 assert(css.includes("--navy"), "Digest palette missing");
 
-console.log("Build checks passed.");
+console.log(`Build checks passed. Latest issue: ${latestLabel} (${latestDate}).`);
